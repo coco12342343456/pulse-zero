@@ -5,7 +5,7 @@
 
 > [!CAUTION]
 > **NON-PROFIT RESEARCH BLUEPRINT & ZERO-LIABILITY DISCLAIMER**  
-> เอกสารนี้เป็น **พิมพ์เขียวสถาปัตยกรรมเชิงทฤษฎีและข้อกำหนดโปรโตคอล (Specification Only)** ไม่ใช่โค้ดเฟิร์มแวร์พร้อมใช้งานและไม่ใช่เครื่องมือแพทย์ ผู้จัดทำไม่รับผิดชอบต่อความเสียหายต่ออุปกรณ์ ทรัพย์สิน หรือชีวิตในทุกกรณี ผู้ที่นำไปพัฒนาต่อยอดเป็นฮาร์ดแวร์จริง **ต้องออกแบบวงจรแยกกราวด์ตามมาตรฐาน IEC 60601-1 / IEC 60601-2-10 และผ่านการรับรองจากหน่วยงานกำกับดูแลและแพทย์ผู้เชี่ยวชาญก่อนใช้งานกับมนุษย์**
+> เอกสารนี้เป็น **พิมพ์เขียวสถาปัตยกรรมเชิงทฤษฎีและข้อกำหนดโปรโตคอล (Specification Only)** ไม่ใช่โค้ดเฟิร์มแวร์พร้อมใช้งาน ผู้จัดทำไม่รับผิดชอบต่อความเสียหายต่ออุปกรณ์ ทรัพย์สิน หรือชีวิตในทุกกรณี ผู้ที่นำไปพัฒนาต่อยอดเป็นฮาร์ดแวร์จริง **ต้องออกแบบวงจรแยกกราวด์ตามมาตรฐาน IEC 60601-1 / IEC 60601-2-10 และผ่านการรับรองจากหน่วยงานกำกับดูแลและผู้เชี่ยวชาญก่อนใช้งาน**
 
 ---
 
@@ -80,7 +80,7 @@ flowchart LR
 
 # 🇨🇳 中文摘要 (CHINESE — 纯架构蓝图规范)
 
-> **免责声明：** 本文档仅为**非营利性架构蓝图与协议规范（不含可执行刺激固件）**。主动电刺激属于高风险能量输出（不同于被动 ECG/EEG 波形监测），任何二次开发均须严格遵守 **IEC 60601-1 / IEC 60601-2-10** 医疗电气安全标准并由执业医师评估，作者对设备或人身损害概不负责。
+> **免责声明：** 本文档仅为**非营利性架构蓝图与协议规范（不含可执行固件）**。主动脉冲输出属于高风险能量控制（不同于被动 ECG/EEG 波形监测），任何二次开发均须严格遵守 **IEC 60601-1 / IEC 60601-2-10** 电气安全标准并由专业人员评估，作者对设备或人身损害概不负责。
 
 - **12 字节三通道内存布局（零 GC）：**
   - **通道 1 (`0..3`, `f32`)：** 脉冲频率 (`10–50 Hz` 神经修复 / `1–10 Hz & 100 Hz` 血管舒张)，相位锁定 `phase = (t * freq) % 1.0`（零漂移）。
@@ -95,7 +95,7 @@ flowchart LR
 
 # 🇬🇧 ENGLISH SUMMARY (PURE ARCHITECTURAL BLUEPRINT — RFC-002)
 
-> **DISCLAIMER:** This document is a **non-profit theoretical architecture blueprint and protocol specification only (NO executable stimulation firmware)**. Unlike passive wave scanning (ECG/EEG), active electrical stimulation delivers energy into tissue and carries significantly higher safety/regulatory risk. Any real-world hardware implementation MUST comply with **IEC 60601-1 / IEC 60601-2-10** and physician oversight. The authors assume **ZERO liability** for any damage to equipment, property, or human life.
+> **DISCLAIMER:** This document is a **non-profit theoretical architecture blueprint and protocol specification only (NO executable firmware)**. Unlike passive wave scanning (ECG/EEG), active pulse output delivers controlled electrical energy and carries higher safety/regulatory requirements. Any real-world hardware implementation MUST comply with **IEC 60601-1 / IEC 60601-2-10** and specialist oversight. The authors assume **ZERO liability** for any damage to equipment, property, or human life.
 
 - **12-Byte Triple-Conduit Memory Map (Zero-GC):**
   - **Pipe 1 (`0..3`, `f32`):** Pulse Frequency (`10–50 Hz` nerve regeneration; `1–10 Hz & 100 Hz` vasodilation), phase-locked via `phase = (t * freq) % 1.0` (`0.000000` drift).
