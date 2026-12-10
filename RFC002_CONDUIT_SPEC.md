@@ -1,4 +1,4 @@
-# PULSE ZERO — Bio-Stimulation & Microcurrent Control Core
+# PULSE ZERO — Triple-Conduit Microcurrent & Pulse Control Core
 ## Open Architectural Blueprint Specification (RFC-002 | Pure Blueprint — No Executable Firmware)
 **Lead Architect:** `jk`  
 **Document Type:** Open Reference Architecture & Protocol Specification (พิมพ์เขียวสถาปัตยกรรมสำหรับนำไปต่อยอดพัฒนาเอง)
