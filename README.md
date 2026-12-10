@@ -47,7 +47,9 @@ Designed for ultra-low-cost, low-bandwidth environments (**rural clinics, mounta
 
 ---
 
-## 4. Documentation & Project Files
+## 4. Documentation, License & Project Files
+- **License (MIT + Non-Medical Notice):** [LICENSE](LICENSE)
+- **RFC-002 Pure Architectural Blueprint (TH / ZH / EN):** [RFC002_CONDUIT_SPEC.md](RFC002_CONDUIT_SPEC.md)
 - **Trilingual Whitepaper (TH / ZH / EN):** [DOCS_TRILINGUAL.md](DOCS_TRILINGUAL.md)
 - **Rojo Config:** [default.project.json](default.project.json)
 - **Automated Audit & Benchmarks:** [tests/run_audit.py](tests/run_audit.py), [tests/ECG_Solver.spec.luau](tests/ECG_Solver.spec.luau), [tests/scaling_benchmark_32_to_3200.py](tests/scaling_benchmark_32_to_3200.py)
