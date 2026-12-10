@@ -1,0 +1,23 @@
+{
+  "name": "pulse-zero",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "PulseZero": {
+        "$path": "src/Shared"
+      }
+    },
+    "ServerScriptService": {
+      "PulseZeroServer": {
+        "$path": "src/Server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "PulseZeroClient": {
+          "$path": "src/Client"
+        }
+      }
+    }
+  }
+}

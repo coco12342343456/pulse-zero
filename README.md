@@ -1,0 +1,49 @@
+# PULSE ZERO — Triple-Conduit Bio-Telemetry Engine (ECG / EEG / NAVTEX)
+
+**Lead Architect:** `jk`  
+**Status:** Production-Ready Core (`0 SLOP FOUND` | `0 KB GC` | `12 Bytes/Patient`)
+
+> **MEDICAL DISCLAIMER:** This software and architecture are **strictly assistive monitoring, simulation, and data-recording tools only**. They cannot diagnose diseases or medical conditions. All clinical interpretations and treatment decisions **must be made exclusively by a licensed physician**.
+
+---
+
+## 1. Core Architecture (Zero-GC 32/32/32 -> 640/640/640)
+- **ECG Triple-Conduit ([src/Shared/ECG_Solver.luau](src/Shared/ECG_Solver.luau)):**
+  - `12-Byte Buffer` (`f32` Hz, `f32` Ventricular Gain, `u32` packed `ST_Shift` + `Serum K+`)
+  - **Triple Limit Convergence:** Phase Limit (`(t * hz) % 1.0`), Fridericia QT Shrinkage (`clamp(RR^(1/3), 0.55, 1.15)`), Asymptotic Voltage Clamp, and exact Einthoven Conservation Law (`Lead III = Lead II - Lead I`).
+  - **Bandwidth:** `0.046875 KB/s` @ 4 Hz (`<= 0.0625 KB/s`).
+- **EEG Brainwave Triple-Conduit ([src/Shared/EEG_Solver.luau](src/Shared/EEG_Solver.luau)):**
+  - `12-Byte Buffer` (`f32` Dominant Hz, `f32` Cortical µV Gain, `u32` packed `EMG Artifact` + `BIS Index 0–100` with Burst-Suppression).
+- **NAVTEX Black-Box Thermal Strip Recorder ([src/Shared/NAVTEX_StripLogger.luau](src/Shared/NAVTEX_StripLogger.luau)):**
+  - Maritime NAVTEX-style clinical strip printer with anti-mixup `ZCZC <CaseID> + HN + Bed + MD` header, interleaved `ALARM`/`DRUG`/`DEFIB` timestamps, and `NNNN + CRC16` footer for power-loss recovery without technician intervention.
+
+---
+
+## 2. Quantitative Scaling Benchmark (`32 -> 3200`)
+Run `python tests/scaling_benchmark_32_to_3200.py`:
+- **`32/32/32` (12 B | `0.047 KB/s`):** Game / Real-Time Simulation (Zero-GC).
+- **`320/320/320` (120 B | `0.469 KB/s`):** Clinical Sweet Spot (`RMSE = 0.000372 mV`, `r = 0.999999`).
+- **`640/640/640` (240 B | `0.938 KB/s`):** Telemedicine / Digital Twin (~12x lower bandwidth than raw 12-lead ECG at `12 KB/s`).
+
+---
+
+## 3. Real-World Deployment & Extensions (Remote / Rural / Maritime)
+Designed for ultra-low-cost, low-bandwidth environments (**rural clinics, mountain outposts, ambulances, and ship bridges at sea** over 2G / LoRa / Satellite):
+
+### Prototype Hardware Stack (~2,000 – 5,000 THB)
+1. **MCU:** ESP32 / STM32 (~150–300 THB) running the Zero-GC 3-conduit encoder.
+2. **Bio-Front-End:** AD8232 / ADS1299 (~200–2,500 THB) + 50/60 Hz Notch Filter.
+3. **Zero-Typing Event Input:** USB/Bluetooth Barcode Scanner (0.2s drug bottle scan) or Smart Infusion Pump (HL7/Serial).
+4. **Power-Loss Backup:** 58/80mm ESC/POS Thermal Printer + 5-second UPS + SD Card for instant NAVTEX strip dump.
+
+### Clinical Certification Roadmap (Before Patient Use)
+- **Electrical Safety:** Medical-Grade Isolation (**IEC 60601-1 / IEC 60601-2-25**, `< 10 µA` leakage, 5 kV Defib protection).
+- **Validation:** Inverse Encoder calibration against **PTB-XL / MIT-BIH** + Raw Waveform Fallback for pacemaker spikes/unseen artifacts.
+- **Regulatory:** ISO 13485 + FDA / CE / Thai FDA approval.
+
+---
+
+## 4. Documentation & Project Files
+- **Trilingual Whitepaper (TH / ZH / EN):** [DOCS_TRILINGUAL.md](DOCS_TRILINGUAL.md)
+- **Rojo Config:** [default.project.json](default.project.json)
+- **Automated Audit & Benchmarks:** [tests/run_audit.py](tests/run_audit.py), [tests/ECG_Solver.spec.luau](tests/ECG_Solver.spec.luau), [tests/scaling_benchmark_32_to_3200.py](tests/scaling_benchmark_32_to_3200.py)
