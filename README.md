@@ -3,7 +3,11 @@
 **Lead Architect:** `jk`  
 **Status:** Production-Ready Core (`0 SLOP FOUND` | `0 KB GC` | `12 Bytes/Patient`)
 
-> **MEDICAL DISCLAIMER:** This software and architecture are **strictly assistive monitoring, simulation, and data-recording tools only**. They cannot diagnose diseases or medical conditions. All clinical interpretations and treatment decisions **must be made exclusively by a licensed physician**.
+> **NON-PROFIT PUBLIC-BENEFIT RESEARCH & LIABILITY DISCLAIMER (TH / 中文 / EN)**
+>
+> - **🇹🇭 ไทย:** โปรเจกต์นี้เป็น **เพียงงานวิจัยและต้นแบบภายในเกมเพื่อนำไปศึกษาและต่อยอดเท่านั้น ไม่ได้แสวงหาผลกำไร** เป็นทรัพย์สินส่วนกลางเพื่อ **สาธารณประโยชน์** เครื่องมือนี้เป็นเพียงตัวช่วยจำลอง/แสดงผล ไม่สามารถวินิจฉัยโรคได้ และต้องอยู่ภายใต้ดุลยพินิจของแพทย์เท่านั้น **หากมีผู้นำไปต่อยอดหรือใช้งานจริง ผู้จัดทำไม่รับผิดชอบในทุกกรณี หากเกิดความเสียหายต่ออุปกรณ์ ทรัพย์สิน หรือชีวิต**
+> - **🇨🇳 中文:** 本项目**仅为游戏内的非营利性研究与原型项目，旨在供公众学习与进一步研究开发，属于公共共享资源，用于社会公益**。本系统仅为辅助模拟与显示工具，不能诊断疾病，所有临床判断必须由执业医师作出。**如任何人将其用于二次开发或实际应用，作者对任何情况下造成的设备损坏、财产损失或人身伤亡概不负责。**
+> - **🇬🇧 English:** This project is **strictly a non-profit, game-based research prototype created for educational exploration and open public benefit (public commons)**. It is solely an assistive simulation/visualization tool, cannot diagnose diseases, and any clinical decision must be made exclusively by a licensed physician. **If anyone adapts or deploys this project in the real world, the authors assume ZERO liability under any circumstances for any damage to equipment, property, or human life.**
 
 ---
 
